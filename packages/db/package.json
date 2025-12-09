@@ -12,11 +12,11 @@
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/esm/index.d.ts",
         "default": "./dist/esm/index.js"
       },
       "require": {
-        "types": "./dist/index.d.ts",
+        "types": "./dist/cjs/index.d.ts",
         "default": "./dist/cjs/index.js"
       }
     }
@@ -24,10 +24,10 @@
   "scripts": {
     "clean": "rm -rf dist",
     "type-check": "tsc --noEmit",
-    "build:types": "tsc --emitDeclarationOnly",
+    "build:types": "tsc -p tsconfig.esm.json --emitDeclarationOnly && tsc -p tsconfig.cjs.json --emitDeclarationOnly",
     "build:esm": "bun build ./src/index.ts --outdir dist/esm --target node --format esm --sourcemap=external --minify --packages=external",
     "build:cjs": "bun build ./src/index.ts --outdir dist/cjs --target node --format cjs --sourcemap=external --minify --packages=external",
-    "build": "bun run clean && bun run build:esm && bun run build:cjs &&  bun run build:types",
+    "build": "bun run clean && bun run build:esm && bun run build:cjs && bun run build:types",
     "dev": "bun build ./src/index.ts --outdir dist/esm --target node --format esm --watch --packages=external"
   },
   "devDependencies": {
