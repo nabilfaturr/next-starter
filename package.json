@@ -8,6 +8,11 @@
     "apps/*",
     "packages/*"
   ],
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "type-check": "turbo run type-check"
+  },
   "devDependencies": {
     "@types/bun": "latest",
     "turbo": "^2.6.3"

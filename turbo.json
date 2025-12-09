@@ -1,13 +1,20 @@
 {
   "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
       "persistent": true,
       "cache": false
+    },
+    "type-check": {
+      "outputs": []
+    },
+    "lint": {
+      "outputs": []
     }
   }
 }

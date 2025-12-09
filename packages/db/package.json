@@ -1,0 +1,43 @@
+{
+  "name": "@repo/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/esm/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "clean": "rm -rf dist",
+    "type-check": "tsc --noEmit",
+    "build:types": "tsc --emitDeclarationOnly",
+    "build:esm": "bun build ./src/index.ts --outdir dist/esm --target node --format esm --sourcemap=external --minify --packages=external",
+    "build:cjs": "bun build ./src/index.ts --outdir dist/cjs --target node --format cjs --sourcemap=external --minify --packages=external",
+    "build": "bun run clean && bun run build:esm && bun run build:cjs &&  bun run build:types",
+    "dev": "bun build ./src/index.ts --outdir dist/esm --target node --format esm --watch --packages=external"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "drizzle-kit": "^0.31.8",
+    "typescript": "^5.6.0"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.0"
+  }
+}

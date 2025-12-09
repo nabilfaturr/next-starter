@@ -8,6 +8,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "incremental": true,
+    "allowImportingTsExtensions": false,
     "plugins": [
       {
         "name": "next"
