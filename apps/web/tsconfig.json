@@ -1,19 +1,6 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "@repo/typescript-config/next.json",
   "compilerOptions": {
-    "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "esModuleInterop": true,
-    "module": "esnext",
-    "resolveJsonModule": true,
-    "isolatedModules": true,
-    "incremental": true,
-    "allowImportingTsExtensions": false,
-    "plugins": [
-      {
-        "name": "next"
-      }
-    ],
     "paths": {
       "@web/*": ["./src/*"]
     }
