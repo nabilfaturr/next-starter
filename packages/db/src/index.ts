@@ -1,3 +1,3 @@
 export * from "./client";
-export * from "./schemas/posts.schema";
-export * from "./schemas/users.schema";
+export * from "./schemas";
+export { authSchema } from "./schemas";

@@ -1,2 +1,3 @@
-export * from './posts.schema';
-export * from './users.schema';
+import * as authSchema from "./auth.schema";
+
+export { authSchema };
