@@ -3,18 +3,23 @@
   "ui": "tui",
   "tasks": {
     "build": {
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+      "outputs": [
+        "build/**",
+        ".vercel/**",
+        "dist/**",
+        ".next/**",
+        "!.next/cache/**"
+      ]
+    },
+    "check-types": {
+      "dependsOn": ["^build", "^check-types"]
     },
     "dev": {
-      "persistent": true,
-      "cache": false
-    },
-    "type-check": {
-      "outputs": []
-    },
-    "lint": {
-      "outputs": []
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
     }
   }
 }

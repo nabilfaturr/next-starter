@@ -10,7 +10,6 @@
     "moduleResolution": "bundler",
     "verbatimModuleSyntax": true,
     "noEmit": false,
-    "composite": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
