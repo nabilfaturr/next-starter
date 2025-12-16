@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Heading } from "./heading";
-import { ThemeToggle } from "./theme.toggle";
+import { ThemeToggle } from "./theme-toggle";
 import { getSession, SignOutButton } from "@web/features/auth";
 import { Button } from "../ui/button";
 
