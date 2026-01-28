@@ -10,10 +10,11 @@ export default async function Home() {
   }
 
   const workspaces = await getWorkspaces(session.user.id);
+  const firstWorkspace = workspaces[0];
 
-  if (workspaces.length === 0) {
+  if (!firstWorkspace) {
     redirect("/workspaces/create");
   }
 
-  redirect(`/workspaces/${workspaces[0].id}`);
+  redirect(`/workspaces/${firstWorkspace.id}`);
 }

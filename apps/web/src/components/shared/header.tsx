@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Heading } from "./heading";
 import { ThemeToggle } from "./theme-toggle";
-import { getSession, SignOutButton } from "@web/features/auth";
+import { getSession } from "@web/features/auth/lib";
+import { SignOutButton } from "@web/features/auth/components/sign-out.button";
 import { Button } from "../ui/button";
 import { WorkspaceSwitcher } from "@web/features/workspace/components/workspace-switcher";
 import { getWorkspaces } from "@web/features/workspace/services/workspace-service";
