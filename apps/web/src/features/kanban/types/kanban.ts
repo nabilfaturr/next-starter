@@ -14,8 +14,8 @@ export type TaskPriority = (typeof taskPriorityEnum)[number];
 export const createTaskSchema = z.object({
   title: z.string().min(1, "Title is required").max(256),
   description: z.string().optional(),
-  status: z.enum(taskStatusEnum).default("TODO"),
-  priority: z.enum(taskPriorityEnum).default("MEDIUM"),
+  status: z.enum(taskStatusEnum),
+  priority: z.enum(taskPriorityEnum),
   assigneeId: z.string().optional(),
   dueDate: z.date().optional(),
 });

@@ -1,5 +1,5 @@
 import { db, tasks } from "@repo/db";
-import { eq, and, desc, asc, max } from "drizzle-orm";
+import { eq, and, asc, max } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
 export const createTask = async (data: {

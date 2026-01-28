@@ -4,7 +4,7 @@ import {
   createTaskAction,
   updateTaskPositionAction,
 } from "../services/task-actions";
-import type { CreateTaskValues, Task } from "../types/kanban";
+import type { CreateTaskValues, Task, TaskStatus } from "../types/kanban";
 import { toast } from "sonner";
 
 export const useTasks = (workspaceId: string) => {
@@ -40,7 +40,7 @@ export const useUpdateTaskPosition = (workspaceId: string) => {
       position,
     }: {
       taskId: string;
-      status: any;
+      status: TaskStatus;
       position: number;
     }) => updateTaskPositionAction(workspaceId, taskId, { status, position }),
     onMutate: async ({ taskId, status, position }) => {

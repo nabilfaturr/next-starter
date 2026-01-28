@@ -6,7 +6,6 @@ import {
   createTask,
   updateTaskPosition,
   getTasks,
-  deleteTask,
 } from "../services/task-service";
 import { createTaskSchema, type CreateTaskValues } from "../types/kanban";
 import { revalidatePath } from "next/cache";

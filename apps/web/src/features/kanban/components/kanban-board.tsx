@@ -14,7 +14,7 @@ import {
   defaultDropAnimationSideEffects,
 } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
-import { useState, useCallback, useMemo } from "react";
+import { useState, useMemo } from "react";
 import { KanbanColumn } from "./kanban-column";
 import { TaskCard } from "./task-card";
 import {
@@ -139,19 +139,29 @@ export const KanbanBoard = ({ workspaceId }: KanbanBoardProps) => {
           const prev = newTasks[overIndex - 1];
           const next = newTasks[overIndex + 1];
 
-          if (!prev && !next) newPosition = 1000;
-          else if (!prev) newPosition = next.position / 2;
-          else if (!next) newPosition = prev.position + 1000;
-          else newPosition = (prev.position + next.position) / 2;
+          if (!prev && !next) {
+            newPosition = 1000;
+          } else if (!prev && next) {
+            newPosition = next.position / 2;
+          } else if (!next && prev) {
+            newPosition = prev.position + 1000;
+          } else if (prev && next) {
+            newPosition = (prev.position + next.position) / 2;
+          }
         } else {
           // Different column
           const prev = tasksInColumn[overIndex - 1];
           const next = tasksInColumn[overIndex];
 
-          if (!prev && !next) newPosition = 1000;
-          else if (!prev) newPosition = next.position / 2;
-          else if (!next) newPosition = prev.position + 1000;
-          else newPosition = (prev.position + next.position) / 2;
+          if (!prev && !next) {
+            newPosition = 1000;
+          } else if (!prev && next) {
+            newPosition = next.position / 2;
+          } else if (!next && prev) {
+            newPosition = prev.position + 1000;
+          } else if (prev && next) {
+            newPosition = (prev.position + next.position) / 2;
+          }
         }
       }
     }
