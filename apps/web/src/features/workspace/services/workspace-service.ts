@@ -20,6 +20,10 @@ export const createWorkspace = async (
       })
       .returning();
 
+    if (!workspace) {
+      throw new Error("Failed to create workspace");
+    }
+
     await tx.insert(members).values({
       id: nanoid(),
       userId,

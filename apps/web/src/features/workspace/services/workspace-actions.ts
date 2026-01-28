@@ -30,6 +30,10 @@ export const createWorkspaceAction = async (values: CreateWorkspaceValues) => {
     validatedFields.data,
   );
 
+  if (!workspace) {
+    throw new Error("Failed to create workspace");
+  }
+
   revalidatePath("/");
   redirect(`/workspaces/${workspace.id}`);
 };
