@@ -1,3 +1,3 @@
-import * as authSchema from "./auth.schema";
-
-export { authSchema };
+export * from "./auth.schema";
+export * from "./workspace.schema";
+export * from "./task.schema";
